@@ -7,16 +7,16 @@
 
 <br>
 
-![Conditions](https://img.shields.io/badge/311_conditions-surveyed-0d1117?style=flat-square&color=2563eb)
-![Families](https://img.shields.io/badge/40_condition_families-indexed-0d1117?style=flat-square&color=2563eb)
-![Models](https://img.shields.io/badge/10_scoring_models-deterministic-0d1117?style=flat-square&color=2563eb)
-![Signals](https://img.shields.io/badge/38_signals-processed-0d1117?style=flat-square&color=2563eb)
-![Biomarkers](https://img.shields.io/badge/56_biomarkers-composite-0d1117?style=flat-square&color=2563eb)
+![Conditions](https://img.shields.io/badge/308_conditions-surveyed-0d1117?style=flat-square&color=2563eb)
+![Models](https://img.shields.io/badge/59_scoring_models-deterministic-0d1117?style=flat-square&color=2563eb)
+![Biomarkers](https://img.shields.io/badge/104_biomarkers-clinical-0d1117?style=flat-square&color=2563eb)
+![Features](https://img.shields.io/badge/114_features-computed-0d1117?style=flat-square&color=2563eb)
+![Sensors](https://img.shields.io/badge/20_sensors-mobile-0d1117?style=flat-square&color=2563eb)
 ![Access](https://img.shields.io/badge/access-invite--only-0d1117?style=flat-square&color=dc2626)
 
 <br>
 
-<sub>Research-only &nbsp;·&nbsp; Not for clinical use &nbsp;·&nbsp; Living document &nbsp;·&nbsp; Updated May 2026</sub>
+<sub>Research-only &nbsp;·&nbsp; Not for clinical use &nbsp;·&nbsp; Living document &nbsp;·&nbsp; Updated June 2026</sub>
 
 <br>
 
@@ -26,25 +26,27 @@
 
 ## Mission
 
-OculoDx documents how consumer mobile hardware — iPhone TrueDepth, LiDAR, ARKit — can be repurposed as a calibrated screening instrument for **311 ocular and neurological conditions**. The atlas pairs each condition with the evidence for what these sensors can recover, the evidence against, and the multi-modal signals that distinguish it from its differential diagnoses.
+OculoDx documents how consumer mobile hardware — iPhone TrueDepth, LiDAR, ARKit — can be repurposed as a calibrated screening instrument for **308 ocular and neurological conditions**. The atlas pairs each condition with the evidence for what these sensors can recover, the evidence against, and the multi-modal signals that distinguish it from its differential diagnoses.
 
-Phase-0 delivers **10 transparent, deterministic scoring models** — fully auditable, no opaque ML classifiers. Conditions without a Phase-0 model are explicitly flagged. What we know, what we suspect, and what we cannot yet say.
+Phase-0 delivers **59 transparent, deterministic scoring models** — fully auditable, no opaque ML classifiers. Conditions without a Phase-0 model are explicitly flagged. What we know, what we suspect, and what we cannot yet say.
 
 ---
 
-## The Signal Pyramid
+## The Graph
 
-Five measurement layers — from raw sensor capture through processed signals and composite biomarkers to condition probability scores. Each layer is computed deterministically from the one below.
+A typed graph of elements — from raw sensor capture through observations, computed features, and clinically interpreted biomarkers to condition-specific scoring models. Each kind builds on the one below.
 
 <div align="center">
 
-| Layer | Name | Count | Description |
+| Kind | Name | Count | Description |
 |:---:|---|:---:|---|
-| **L4** | Conditions | **311** | Clinical taxonomy across 40 condition families |
-| **L3** | Scoring Models | **10** | Rule-based, transparent, fully auditable |
-| **L2** | Biomarkers | **56** | Composite features derived from processed signals |
-| **L1** | Processed Signals | **38** | Sensor-derived features with literature citations |
-| **L0** | Sensors | **20** | Consumer mobile hardware (TrueDepth, LiDAR, ARKit) |
+| **Condition** | Conditions | **308** | Clinical taxonomy — the assessed targets |
+| **Model** | Scoring Models | **59** | Rule-based, transparent, fully auditable |
+| **Biomarker** | Biomarkers | **104** | Clinical interpretation of computed features |
+| **Feature** | Features | **114** | Pure numbers computed from observations |
+| **Observation** | Observations | **46** | Raw givens produced by tests |
+| **Test** | Tests | **7** | Frozen capture protocols |
+| **Sensor** | Sensors | **20** | Consumer mobile hardware (TrueDepth, LiDAR, ARKit) |
 
 </div>
 
@@ -58,13 +60,13 @@ A sample of the atlas — one entry per modality, each with its signal chain and
 
 | Condition | ICD | Family | Detection | Phase-0 Model |
 |---|:---:|:---:|:---:|:---:|
-| [Scleral icterus](https://research.oculodx.ai) *(jaundice)* | R17 | systemic | **98%** | ✅ wired |
-| [Corneal arcus](https://research.oculodx.ai) | H18.41 | cornea | **97%** | ✅ wired |
-| [Aniridia](https://research.oculodx.ai) *(absent iris)* | Q13.1 | pupil | **98%** | ⏳ pending |
+| [Scleral icterus](https://research.oculodx.ai) *(jaundice)* | R17 | systemic | **98%** | ✅ jaundice-score-v1 |
+| [Corneal arcus](https://research.oculodx.ai) | H18.41 | cornea | **97%** | ✅ corneal-arcus-score-v1 |
+| [Aniridia](https://research.oculodx.ai) *(absent iris)* | Q13.1 | pupil | **98%** | ✅ iris-structure-score-v1 |
 
 </div>
 
-Each entry in the full atlas carries its required and auxiliary biomarkers, signal chain, evidence band, and detection probability. 311 entries total.
+Each entry in the full atlas carries its required and auxiliary biomarkers, feature chain, evidence band, and detection probability. 308 entries total.
 
 ---
 
@@ -72,11 +74,11 @@ Each entry in the full atlas carries its required and auxiliary biomarkers, sign
 
 OculoDx applies a **T0–T3 validation framework** with evidence banding on every entry — distinguishing what is experimentally confirmed from what is theoretically grounded or clinically plausible.
 
-- **Deterministic scoring only.** All 10 Phase-0 models are rule-based and fully auditable. No ML classifiers. No black boxes.
-- **Evidence-annotated throughout.** All 38 L1 signals and 56 L2 biomarkers carry literature citations and validation tier annotations.
+- **Deterministic scoring only.** All 59 Phase-0 models are rule-based and fully auditable. No ML classifiers. No black boxes.
+- **Evidence-annotated throughout.** All 114 features and 104 biomarkers carry literature citations and validation tier annotations.
 - **Honest coverage.** Conditions without a wired Phase-0 model are explicitly flagged. Phase-1 extends the inventory to Android and wearables; Phase-2 adds prospective cohort validation and ML-based scoring.
 
-The first open taxonomy mapping 311 conditions to mobile sensors across five measurement layers.
+The first open taxonomy mapping 308 conditions to mobile sensors through a typed graph of observations, features, and biomarkers.
 
 ---
 
